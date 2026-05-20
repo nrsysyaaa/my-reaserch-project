@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Calculus Dashboard: Broiler Poultry Growth Rates</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js for the interactive visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 text-gray-800">
+
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Header Section -->
+        <header class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-6 rounded-2xl shadow-md text-center md:text-left">
+            <span class="bg-emerald-500/30 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                SFM: Food Security & Poultry Technology
+            </span>
+            <h1 class="text-2xl md:text-4xl font-bold mt-2">Applying Derivatives to Malaysian Broiler Growth Rates</h1>
+            <p class="text-emerald-100/90 text-sm md:text-base mt-2 max-w-2xl">
+                Optimizing the Feed Conversion Ratio (FCR) and identifying peak growth acceleration to maximize local poultry yield and safeguard national food security.
+            </p>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left Panel: Scientific Context & Formulas -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- The Scenario -->
+                <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                    <h2 class="text-lg font-bold text-emerald-800 mb-3 flex items-center gap-2">
+                        🧬 The Bioscience Problem
+                    </h2>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        In Malaysia, poultry is a critical, highly accessible protein source underpinning national food security. Managing <strong>Cobb 500 broiler</strong> weight gain efficiently determines farm profitability and resource allocation. 
+                    </p>
+                    <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                        By applying calculus to growth curves, we don't just track weight ($f(x)$); we discover the <strong>exact rate of weight gain ($f'(x)$)</strong> per day. Pinpointing when growth begins to stall tells farmers precisely when to harvest, saving massive overhead costs on feed.
+                    </p>
+                </div>
+
+                <!-- Mathematical Formulation -->
+                <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                    <h2 class="text-lg font-bold text-teal-800 mb-3 flex items-center gap-2">
+                        🧮 The Calculus Model
+                    </h2>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <span class="block font-medium text-gray-500">Growth Function $f(x)$ (Grams)</span>
+                            <div class="bg-gray-50 p-3 rounded-lg font-mono text-xs text-center border border-gray-200 mt-1">
+                                $f(x) = -0.046x^3 + 4.12x^2 - 11.2x + 42$
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Modeled after real-world Malaysian Cobb 500 performance guidelines over a 42-day production cycle.</p>
+                        </div>
+                        <div>
+                            <span class="block font-medium text-gray-500">First Derivative $f'(x)$ (Growth Rate)</span>
+                            <div class="bg-emerald-50 p-3 rounded-lg font-mono text-xs text-center border border-emerald-200 mt-1 font-bold text-emerald-800">
+                                $f'(x) = -0.138x^2 + 8.24x - 11.2$
+                            </div>
+                            <p class="text-[11px] text-gray-500 mt-1">Calculated using the power rule to show daily weight gain in <strong>grams/day</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Reference Sources -->
+                <div class="bg-white p-4 rounded-2xl shadow-xs border border-gray-100 text-xs text-gray-500">
+                    <span class="font-bold text-gray-700 block mb-1">📊 Industry Reference Parameters:</span>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Cobb-Vantress Global Performance Data</li>
+                        <li>DVS Malaysia Broiler Production Statistics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Panel: Interactive Dashboard Graph & Real-time Analysis -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Interactive Graph Canvas -->
+                <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 mb-4 gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Interactive 42-Day Broiler Growth Curve</h2>
+                            <p class="text-xs text-gray-500">Click anywhere on the line graph to analyze derivative metrics for that specific growth day.</p>
+                        </div>
+                        <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-md self-start sm:self-center border border-blue-200">
+                            Interactive Enabled
+                        </span>
+                    </div>
+
+                    <!-- Canvas Wrapper -->
+                    <div class="relative w-full h-[320px] md:h-[400px]">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Dynamic Click/Analysis Output Panel -->
+                <div id="analysisPanel" class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg transition-all duration-300 border-l-4 border-amber-500">
+                    <div id="promptMessage" class="text-center py-4">
+                        <p class="text-amber-400 font-medium">👉 Click on any data point along the graph line above to calculate the derivative!</p>
+                    </div>
+                    <div id="resultContent" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border-b md:border-b-0 md:border-r border-slate-700 pb-4 md:pb-0 md:pr-4">
+                            <span class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Selected Timeline</span>
+                            <div class="text-3xl font-extrabold text-amber-400 mt-1" id="outDay">Day 0</div>
+                            <p class="text-xs text-slate-400 mt-1">Broiler Age in Production Cycle</p>
+                        </div>
+                        <div class="border-b md:border-b-0 md:border-r border-slate-700 pb-4 md:pb-0 md:pr-4">
+                            <span class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Calculated Metrics</span>
+                            <div class="text-base font-medium mt-1">Weight: <span id="outWeight" class="font-bold text-white">0g</span></div>
+                            <div class="text-base font-medium mt-0.5">Rate $f'(x)$: <span id="outRate" class="font-bold text-emerald-400">0g/day</span></div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Layman's Food Security Insights</span>
+                            <p id="outExplainer" class="text-sm text-slate-300 mt-1 italic leading-relaxed">
+                                No point selected yet.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Configuration -->
+    <script>
+        // Setup variables for generating data points (Days 0 to 42)
+        const labels = [];
+        const weightData = [];
+        const rateData = [];
+
+        // Generate values using the bioscience cubic model formulas
+        for (let x = 0; x <= 42; x++) {
+            labels.push(`Day ${x}`);
+            
+            // f(x) = -0.046x^3 + 4.12x^2 - 11.2x + 42
+            let weight = (-0.046 * Math.pow(x, 3)) + (4.12 * Math.pow(x, 2)) - (11.2 * x) + 42;
+            weightData.push(Math.max(0, parseFloat(weight.toFixed(1)))); // Keep realistic boundaries
+            
+            // f'(x) = -0.138x^2 + 8.24x - 11.2
+            let rate = (-0.138 * Math.pow(x, 2)) + (8.24 * x) - 11.2;
+            rateData.push(parseFloat(rate.toFixed(2)));
+        }
+
+        // Initialize Chart.js configuration
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Broiler Total Weight f(x) (Grams)',
+                    data: weightData,
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.2,
+                    pointBackgroundColor: '#10b981',
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                            label: function(context) {
+                                return `Weight: ${context.raw} g`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Weight per Bird (g)',
+                            font: { weight: 'bold' }
+                        },
+                        grid: { color: '#f3f4f6' }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Production Timeline (Days)',
+                            font: { weight: 'bold' }
+                        },
+                        grid: { display: false }
+                    }
+                },
+                // Handle interactive click behavior
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (points.length) {
+                        const firstPoint = points[0];
+                        const index = firstPoint.index;
+                        
+                        const day = index;
+                        const currentWeight = weightData[index];
+                        const currentRate = rateData[index];
+                        
+                        updateAnalysisPanel(day, currentWeight, currentRate);
+                    }
+                }
+            }
+        });
+
+        // Trigger dynamic layout updates and inject layman insights
+        function updateAnalysisPanel(day, weight, rate) {
+            document.getElementById('promptMessage').classList.add('hidden');
+            document.getElementById('resultContent').classList.remove('hidden');
+            
+            document.getElementById('outDay').innerText = `Day ${day}`;
+            document.getElementById('outWeight').innerText = `${weight} g`;
+            document.getElementById('outRate').innerText = `${rate} g/day`;
+            
+            let explanation = "";
+            
+            if (day <= 10) {
+                explanation = "The chick is in its starter phase. Its rate of weight gain is low ($f'(x)$ is small), as it is focusing structural energy on skeletal development and organ growth.";
+            } else if (day > 10 && day <= 28) {
+                explanation = "Peak structural acceleration phase! The derivative value is increasing dramatically daily. The flock is converting feed into muscle mass at optimum efficiency.";
+            } else if (day > 28 && day <= 37) {
+                explanation = "The derivative has peaked and is beginning to plateau. The biological growth trajectory shows the bird is approaching full physical maturity.";
+            } else {
+                explanation = "CRITICAL MANAGEMENT POINT: The derivative growth rate ($f'(x)$) is falling rapidly. Keeping birds past this window decreases feeding efficiency, driving up production costs and reducing profits.";
+            }
+            
+            document.getElementById('outExplainer').innerHTML = explanation;
+        }
+    </script>
+
+    <!-- Formally render equations cleanly with MathJax -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</body>
+</html>
